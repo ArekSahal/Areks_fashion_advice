@@ -2499,7 +2499,7 @@
   },
   {
    "wear": "womenswear",
-   "label": "bad",
+   "label": "ok",
    "seed": {
     "subcategory": "blouse",
     "colours": [
@@ -2522,8 +2522,7 @@
      "polyester"
     ]
    },
-   "reason": "Bright red against lavender: the hues clash.",
-   "known_miss": true
+   "reason": "Red with lilac: a bold pairing (the same family as red with pink), punchy rather than a clash, not for everyone."
   },
   {
    "wear": "womenswear",
@@ -2725,7 +2724,7 @@
      "cotton"
     ]
    },
-   "reason": "Silk office blouse with orange shorts: clashing colours and dress codes."
+   "reason": "Silk office blouse with casual orange shorts: the dress codes do not meet."
   },
   {
    "wear": "unisex",

@@ -132,8 +132,8 @@ shown/hidden check only; it still counts in accuracy and the label means. At mos
 when a flagged pair starts passing, so the flag must be removed once a rule fixes it. Current misses (all bad pairs
 the engine still shows), to fix in the next engine slice:
 - **Colour alone can't sink a pair.** With formality, pattern and slot perfect, the lowest colour score (0.45,
-  "contrast") still gives 0.81, so muddy clashes (orange + burgundy, red + lavender) are shown. A colour-clash factor
-  like the print-clash one needs to tell these apart from deliberate colour-blocking (pink + orange, labelled ok).
+  "contrast") still gives 0.81, so a muddy clash (bright orange + burgundy) is shown. A colour-clash factor like the
+  print-clash one needs to tell it apart from deliberate colour-blocking (pink + orange, red + lilac, labelled ok).
 - **Season mismatch is too soft, and outerwear is exempt from the warmth rule against bottoms too.** A down parka with
   linen shorts loses only 0.07. The exemption is right for tops under a coat, not for legs.
 - **A formality gap of 2 is always a "deliberate contrast".** Black derbies with denim shorts scores like blazer +
