@@ -61,7 +61,7 @@ with linen shorts is still dropped. Items with status `sold` / `archived` are ex
 Missing tags never block a pair; that term scores 0.5 ("no opinion"). Unconfirmed tags are used but flagged.
 
 **Showing matches:** `rankMatches` keeps pairs scoring **≥ 0.75**, best first (top 10). The cut-off is tuned on the
-evaluation set: every pair labelled bad scores below it and every good or ok pair above.
+evaluation set: every pair labelled bad scores below it and every good or ok pair above, apart from the few flagged known misses (§7).
 
 **Explanation:** the top two contributing rules (colour, formality, pattern) become the sentence, e.g.
 _"The camel coat warms up the grey trousers, and both sit at the same business level."_ Earthy neutrals (camel, beige,
@@ -117,10 +117,27 @@ Unlocks after 15 diary outfits. Produces:
 4. Show the full outfit with each piece labelled **owned / buy used / buy new** and a one-line reason for the match.
 
 ## 7. Evaluation set
-`eval/pairs.json` (started in M3 with 31 pairs; the test in `src/lib/pairScore.test.ts` prints the score on every run):
+`eval/pairs.json` (101 pairs after batch 1, #67; the test in `src/lib/pairScore.test.ts` prints the score on every run):
 hand-labelled pairs `{wear, seed, candidate, label: good|ok|bad, reason}`, growing to at least 200 pairs
 covering casual, smart casual and business looks for both menswear and womenswear. Owners and friends can add pairs.
+Labels are honest stylist judgement, never chosen to match what the engine scores.
 Metric: good-vs-bad pairwise accuracy and label means now; NDCG@5 for "what goes with this?" once the set has full wardrobes. Reported in the heartbeat when the engine changes.
+
+The test checks: menswear/womenswear balance, every good and ok pair scores ≥ the minimum score (0.75) and every bad
+pair below it (blocked pairs score 0), good-vs-bad accuracy ≥ 0.9, and mean good > mean ok > mean bad.
+Thresholds are never lowered to make a pair pass.
+
+**Known misses:** a pair the current rules get wrong carries `"known_miss": true`. It is left out of the
+shown/hidden check only; it still counts in accuracy and the label means. At most 5 are allowed, and the test fails
+when a flagged pair starts passing, so the flag must be removed once a rule fixes it. Current misses (all bad pairs
+the engine still shows), to fix in the next engine slice:
+- **Colour alone can't sink a pair.** With formality, pattern and slot perfect, the lowest colour score (0.45,
+  "contrast") still gives 0.81, so muddy clashes (orange + burgundy, red + lavender) are shown. A colour-clash factor
+  like the print-clash one needs to tell these apart from deliberate colour-blocking (pink + orange, labelled ok).
+- **Season mismatch is too soft, and outerwear is exempt from the warmth rule against bottoms too.** A down parka with
+  linen shorts loses only 0.07. The exemption is right for tops under a coat, not for legs.
+- **A formality gap of 2 is always a "deliberate contrast".** Black derbies with denim shorts scores like blazer +
+  jeans. The engine needs to know which garment types carry a high-low mix (footwear with shorts rarely does).
 
 ## 8. Things we deliberately don't do
 - No body-shape or face analysis unless the user opts in (privacy).

@@ -1,5 +1,5 @@
 {
- "_doc": "Hand-labelled pairs for the styling engine (docs/styling-engine.md section 7). Starter set by the Fashion agent; owners and friends can add pairs. label: good | ok | bad. wear: menswear | womenswear | unisex.",
+ "_doc": "Hand-labelled pairs for the styling engine (docs/styling-engine.md section 7). Owners and friends can add pairs. label: good | ok | bad, the honest stylist judgement, not what the engine says. wear: menswear | womenswear | unisex. Optional known_miss: true marks a pair the current rules get wrong; it is left out of the \"shown/hidden at the minimum score\" check but still counts in accuracy and label means. Keep known misses few and fix them in the next engine slice.",
  "pairs": [
   {
    "wear": "menswear",
@@ -985,6 +985,1864 @@
     ]
    },
    "reason": "Floral with leopard: two loud prints fight."
+  },
+  {
+   "wear": "menswear",
+   "label": "good",
+   "seed": {
+    "subcategory": "polo",
+    "colours": [
+     "navy"
+    ],
+    "formality": 3,
+    "pattern": "solid",
+    "materials": [
+     "cotton"
+    ]
+   },
+   "candidate": {
+    "subcategory": "chinos",
+    "colours": [
+     "beige"
+    ],
+    "formality": 3,
+    "pattern": "solid",
+    "materials": [
+     "cotton"
+    ]
+   },
+   "reason": "Navy polo and stone chinos: the easy smart-casual weekend look."
+  },
+  {
+   "wear": "menswear",
+   "label": "good",
+   "seed": {
+    "subcategory": "shirt",
+    "colours": [
+     "light_blue"
+    ],
+    "formality": 3,
+    "pattern": "solid",
+    "materials": [
+     "cotton"
+    ]
+   },
+   "candidate": {
+    "subcategory": "chinos",
+    "colours": [
+     "olive"
+    ],
+    "formality": 3,
+    "pattern": "solid",
+    "materials": [
+     "cotton"
+    ]
+   },
+   "reason": "Pale blue oxford over olive chinos: relaxed but neat."
+  },
+  {
+   "wear": "menswear",
+   "label": "good",
+   "seed": {
+    "subcategory": "trousers",
+    "colours": [
+     "charcoal"
+    ],
+    "formality": 4,
+    "pattern": "solid",
+    "materials": [
+     "wool"
+    ]
+   },
+   "candidate": {
+    "subcategory": "derbies",
+    "colours": [
+     "black"
+    ],
+    "formality": 4,
+    "pattern": "solid",
+    "materials": [
+     "leather"
+    ]
+   },
+   "reason": "Charcoal trousers with black derbies: the business default."
+  },
+  {
+   "wear": "menswear",
+   "label": "good",
+   "seed": {
+    "subcategory": "shirt",
+    "colours": [
+     "white"
+    ],
+    "formality": 4,
+    "pattern": "solid",
+    "materials": [
+     "cotton"
+    ]
+   },
+   "candidate": {
+    "subcategory": "tie",
+    "colours": [
+     "burgundy"
+    ],
+    "formality": 4,
+    "pattern": "solid",
+    "materials": [
+     "silk"
+    ]
+   },
+   "reason": "White shirt and a burgundy tie: sharp and classic."
+  },
+  {
+   "wear": "menswear",
+   "label": "good",
+   "seed": {
+    "subcategory": "knit",
+    "colours": [
+     "grey"
+    ],
+    "formality": 3,
+    "pattern": "knit_texture",
+    "materials": [
+     "merino"
+    ],
+    "seasons": [
+     "autumn",
+     "winter"
+    ]
+   },
+   "candidate": {
+    "subcategory": "coat",
+    "colours": [
+     "navy"
+    ],
+    "formality": 4,
+    "pattern": "solid",
+    "materials": [
+     "wool"
+    ],
+    "seasons": [
+     "autumn",
+     "winter"
+    ]
+   },
+   "reason": "Grey merino under a navy overcoat: quiet and polished."
+  },
+  {
+   "wear": "menswear",
+   "label": "good",
+   "seed": {
+    "subcategory": "t_shirt",
+    "colours": [
+     "grey"
+    ],
+    "formality": 2,
+    "pattern": "solid",
+    "materials": [
+     "cotton"
+    ]
+   },
+   "candidate": {
+    "subcategory": "jacket",
+    "colours": [
+     "black"
+    ],
+    "formality": 2,
+    "pattern": "solid",
+    "materials": [
+     "leather"
+    ]
+   },
+   "reason": "Grey tee under a black leather jacket: a casual staple."
+  },
+  {
+   "wear": "menswear",
+   "label": "good",
+   "seed": {
+    "subcategory": "chinos",
+    "colours": [
+     "navy"
+    ],
+    "formality": 3,
+    "pattern": "solid",
+    "materials": [
+     "cotton"
+    ]
+   },
+   "candidate": {
+    "subcategory": "loafers",
+    "colours": [
+     "brown"
+    ],
+    "formality": 3,
+    "pattern": "solid",
+    "materials": [
+     "suede"
+    ]
+   },
+   "reason": "Navy chinos with brown suede loafers: smart casual done right."
+  },
+  {
+   "wear": "menswear",
+   "label": "good",
+   "seed": {
+    "subcategory": "shirt",
+    "colours": [
+     "white"
+    ],
+    "formality": 3,
+    "pattern": "solid",
+    "materials": [
+     "linen"
+    ],
+    "seasons": [
+     "spring",
+     "summer"
+    ]
+   },
+   "candidate": {
+    "subcategory": "shorts",
+    "colours": [
+     "navy"
+    ],
+    "formality": 2,
+    "pattern": "solid",
+    "materials": [
+     "cotton"
+    ],
+    "seasons": [
+     "summer"
+    ]
+   },
+   "reason": "White linen shirt and navy shorts: the summer holiday classic."
+  },
+  {
+   "wear": "menswear",
+   "label": "good",
+   "seed": {
+    "subcategory": "sweatshirt",
+    "colours": [
+     "grey"
+    ],
+    "formality": 2,
+    "pattern": "solid",
+    "materials": [
+     "cotton"
+    ]
+   },
+   "candidate": {
+    "subcategory": "jeans",
+    "colours": [
+     "denim_blue"
+    ],
+    "formality": 2,
+    "pattern": "solid",
+    "materials": [
+     "denim"
+    ]
+   },
+   "reason": "Grey sweatshirt and blue jeans: simple weekend comfort."
+  },
+  {
+   "wear": "menswear",
+   "label": "good",
+   "seed": {
+    "subcategory": "blazer",
+    "colours": [
+     "brown"
+    ],
+    "formality": 3,
+    "pattern": "herringbone",
+    "materials": [
+     "tweed"
+    ],
+    "seasons": [
+     "autumn",
+     "winter"
+    ]
+   },
+   "candidate": {
+    "subcategory": "knit",
+    "colours": [
+     "navy"
+    ],
+    "formality": 3,
+    "pattern": "knit_texture",
+    "materials": [
+     "wool"
+    ],
+    "seasons": [
+     "autumn",
+     "winter"
+    ]
+   },
+   "reason": "Tweed blazer over a navy roll-neck: textured, autumnal smart casual."
+  },
+  {
+   "wear": "menswear",
+   "label": "ok",
+   "seed": {
+    "subcategory": "trousers",
+    "colours": [
+     "black"
+    ],
+    "formality": 4,
+    "pattern": "solid",
+    "materials": [
+     "wool"
+    ]
+   },
+   "candidate": {
+    "subcategory": "derbies",
+    "colours": [
+     "brown"
+    ],
+    "formality": 4,
+    "pattern": "solid",
+    "materials": [
+     "leather"
+    ]
+   },
+   "reason": "Brown shoes with black trousers: acceptable, but black shoes look cleaner."
+  },
+  {
+   "wear": "menswear",
+   "label": "ok",
+   "seed": {
+    "subcategory": "blazer",
+    "colours": [
+     "navy"
+    ],
+    "formality": 4,
+    "pattern": "solid",
+    "materials": [
+     "wool"
+    ]
+   },
+   "candidate": {
+    "subcategory": "t_shirt",
+    "colours": [
+     "white"
+    ],
+    "formality": 2,
+    "pattern": "solid",
+    "materials": [
+     "cotton"
+    ]
+   },
+   "reason": "Blazer over a white tee: works, a notch less polished than a shirt."
+  },
+  {
+   "wear": "menswear",
+   "label": "ok",
+   "seed": {
+    "subcategory": "knit",
+    "colours": [
+     "navy"
+    ],
+    "formality": 3,
+    "pattern": "knit_texture",
+    "materials": [
+     "merino"
+    ]
+   },
+   "candidate": {
+    "subcategory": "jeans",
+    "colours": [
+     "black"
+    ],
+    "formality": 2,
+    "pattern": "solid",
+    "materials": [
+     "denim"
+    ]
+   },
+   "reason": "Navy with black: fine, just a little flat."
+  },
+  {
+   "wear": "menswear",
+   "label": "ok",
+   "seed": {
+    "subcategory": "polo",
+    "colours": [
+     "orange"
+    ],
+    "formality": 2,
+    "pattern": "solid",
+    "materials": [
+     "cotton"
+    ],
+    "seasons": [
+     "summer"
+    ]
+   },
+   "candidate": {
+    "subcategory": "shorts",
+    "colours": [
+     "light_blue"
+    ],
+    "formality": 2,
+    "pattern": "solid",
+    "materials": [
+     "cotton"
+    ],
+    "seasons": [
+     "summer"
+    ]
+   },
+   "reason": "Orange and pale blue: a loud complementary summer pairing, fine for the bold."
+  },
+  {
+   "wear": "menswear",
+   "label": "ok",
+   "seed": {
+    "subcategory": "t_shirt",
+    "colours": [
+     "black",
+     "white"
+    ],
+    "formality": 2,
+    "pattern": "graphic",
+    "materials": [
+     "cotton"
+    ]
+   },
+   "candidate": {
+    "subcategory": "chinos",
+    "colours": [
+     "beige"
+    ],
+    "formality": 3,
+    "pattern": "solid",
+    "materials": [
+     "cotton"
+    ]
+   },
+   "reason": "Graphic tee with chinos: fine off duty, though the print undercuts the smarter trousers."
+  },
+  {
+   "wear": "menswear",
+   "label": "ok",
+   "seed": {
+    "subcategory": "sneakers",
+    "colours": [
+     "white"
+    ],
+    "formality": 2,
+    "pattern": "solid",
+    "materials": [
+     "leather"
+    ]
+   },
+   "candidate": {
+    "subcategory": "trousers",
+    "colours": [
+     "grey"
+    ],
+    "formality": 4,
+    "pattern": "solid",
+    "materials": [
+     "wool"
+    ]
+   },
+   "reason": "Tailored trousers with white sneakers: modern, but too casual for a formal office."
+  },
+  {
+   "wear": "menswear",
+   "label": "ok",
+   "seed": {
+    "subcategory": "shirt",
+    "colours": [
+     "light_blue"
+    ],
+    "formality": 3,
+    "pattern": "solid",
+    "materials": [
+     "cotton"
+    ]
+   },
+   "candidate": {
+    "subcategory": "jeans",
+    "colours": [
+     "denim_blue"
+    ],
+    "formality": 2,
+    "pattern": "solid",
+    "materials": [
+     "denim"
+    ]
+   },
+   "reason": "Pale blue shirt with blue jeans: works, a bit blue-on-blue."
+  },
+  {
+   "wear": "menswear",
+   "label": "ok",
+   "seed": {
+    "subcategory": "polo",
+    "colours": [
+     "white"
+    ],
+    "formality": 3,
+    "pattern": "solid",
+    "materials": [
+     "cotton"
+    ]
+   },
+   "candidate": {
+    "subcategory": "trousers",
+    "colours": [
+     "charcoal"
+    ],
+    "formality": 4,
+    "pattern": "solid",
+    "materials": [
+     "wool"
+    ]
+   },
+   "reason": "Polo with suit trousers: fine for a relaxed office, too casual for meetings."
+  },
+  {
+   "wear": "menswear",
+   "label": "bad",
+   "seed": {
+    "subcategory": "shirt",
+    "colours": [
+     "navy",
+     "white"
+    ],
+    "formality": 3,
+    "pattern": "check",
+    "materials": [
+     "cotton"
+    ]
+   },
+   "candidate": {
+    "subcategory": "blazer",
+    "colours": [
+     "grey",
+     "navy"
+    ],
+    "formality": 4,
+    "pattern": "check",
+    "materials": [
+     "wool"
+    ]
+   },
+   "reason": "Check shirt under a check blazer of similar scale: too busy."
+  },
+  {
+   "wear": "menswear",
+   "label": "bad",
+   "seed": {
+    "subcategory": "t_shirt",
+    "colours": [
+     "olive",
+     "brown"
+    ],
+    "formality": 1,
+    "pattern": "camouflage",
+    "materials": [
+     "cotton"
+    ]
+   },
+   "candidate": {
+    "subcategory": "blazer",
+    "colours": [
+     "navy"
+    ],
+    "formality": 4,
+    "pattern": "solid",
+    "materials": [
+     "wool"
+    ]
+   },
+   "reason": "Camo tee under a business blazer: the dress codes do not meet."
+  },
+  {
+   "wear": "menswear",
+   "label": "bad",
+   "seed": {
+    "subcategory": "joggers",
+    "colours": [
+     "grey"
+    ],
+    "formality": 1,
+    "pattern": "solid",
+    "materials": [
+     "jersey"
+    ]
+   },
+   "candidate": {
+    "subcategory": "derbies",
+    "colours": [
+     "black"
+    ],
+    "formality": 4,
+    "pattern": "solid",
+    "materials": [
+     "leather"
+    ]
+   },
+   "reason": "Joggers with polished derbies."
+  },
+  {
+   "wear": "menswear",
+   "label": "bad",
+   "seed": {
+    "subcategory": "parka",
+    "colours": [
+     "black"
+    ],
+    "formality": 2,
+    "pattern": "solid",
+    "materials": [
+     "down"
+    ],
+    "seasons": [
+     "winter"
+    ]
+   },
+   "candidate": {
+    "subcategory": "shorts",
+    "colours": [
+     "beige"
+    ],
+    "formality": 2,
+    "pattern": "solid",
+    "materials": [
+     "linen"
+    ],
+    "seasons": [
+     "summer"
+    ]
+   },
+   "reason": "Down parka with linen shorts: dressed for two different seasons.",
+   "known_miss": true
+  },
+  {
+   "wear": "menswear",
+   "label": "bad",
+   "seed": {
+    "subcategory": "knit",
+    "colours": [
+     "orange"
+    ],
+    "formality": 3,
+    "pattern": "knit_texture",
+    "materials": [
+     "wool"
+    ]
+   },
+   "candidate": {
+    "subcategory": "chinos",
+    "colours": [
+     "burgundy"
+    ],
+    "formality": 3,
+    "pattern": "solid",
+    "materials": [
+     "cotton"
+    ]
+   },
+   "reason": "Orange knit with burgundy chinos: the two reds fight instead of blending.",
+   "known_miss": true
+  },
+  {
+   "wear": "menswear",
+   "label": "bad",
+   "seed": {
+    "subcategory": "shirt",
+    "colours": [
+     "blue",
+     "yellow"
+    ],
+    "formality": 2,
+    "pattern": "floral",
+    "materials": [
+     "cotton"
+    ],
+    "seasons": [
+     "summer"
+    ]
+   },
+   "candidate": {
+    "subcategory": "shorts",
+    "colours": [
+     "red",
+     "navy"
+    ],
+    "formality": 2,
+    "pattern": "paisley",
+    "materials": [
+     "cotton"
+    ],
+    "seasons": [
+     "summer"
+    ]
+   },
+   "reason": "Floral shirt with paisley shorts: two busy prints compete."
+  },
+  {
+   "wear": "menswear",
+   "label": "bad",
+   "seed": {
+    "subcategory": "overshirt",
+    "colours": [
+     "red",
+     "black"
+    ],
+    "formality": 2,
+    "pattern": "check",
+    "materials": [
+     "cotton"
+    ]
+   },
+   "candidate": {
+    "subcategory": "trousers",
+    "colours": [
+     "grey",
+     "green"
+    ],
+    "formality": 3,
+    "pattern": "check",
+    "materials": [
+     "wool"
+    ]
+   },
+   "reason": "Check overshirt over check trousers: pattern overload."
+  },
+  {
+   "wear": "menswear",
+   "label": "bad",
+   "seed": {
+    "subcategory": "derbies",
+    "colours": [
+     "black"
+    ],
+    "formality": 4,
+    "pattern": "solid",
+    "materials": [
+     "leather"
+    ]
+   },
+   "candidate": {
+    "subcategory": "shorts",
+    "colours": [
+     "denim_blue"
+    ],
+    "formality": 2,
+    "pattern": "solid",
+    "materials": [
+     "denim"
+    ],
+    "seasons": [
+     "summer"
+    ]
+   },
+   "reason": "Formal black derbies with denim shorts.",
+   "known_miss": true
+  },
+  {
+   "wear": "menswear",
+   "label": "bad",
+   "seed": {
+    "subcategory": "hoodie",
+    "colours": [
+     "black"
+    ],
+    "formality": 1,
+    "pattern": "logo",
+    "materials": [
+     "cotton"
+    ]
+   },
+   "candidate": {
+    "subcategory": "derbies",
+    "colours": [
+     "brown"
+    ],
+    "formality": 4,
+    "pattern": "solid",
+    "materials": [
+     "leather"
+    ]
+   },
+   "reason": "Logo hoodie with polished derbies."
+  },
+  {
+   "wear": "menswear",
+   "label": "bad",
+   "seed": {
+    "subcategory": "blazer",
+    "colours": [
+     "navy"
+    ],
+    "formality": 4,
+    "pattern": "solid",
+    "materials": [
+     "wool"
+    ]
+   },
+   "candidate": {
+    "subcategory": "joggers",
+    "colours": [
+     "grey"
+    ],
+    "formality": 1,
+    "pattern": "solid",
+    "materials": [
+     "jersey"
+    ]
+   },
+   "reason": "Business blazer with gym joggers."
+  },
+  {
+   "wear": "menswear",
+   "label": "bad",
+   "seed": {
+    "subcategory": "polo",
+    "colours": [
+     "navy",
+     "white"
+    ],
+    "formality": 2,
+    "pattern": "stripe",
+    "materials": [
+     "cotton"
+    ]
+   },
+   "candidate": {
+    "subcategory": "shorts",
+    "colours": [
+     "white",
+     "red"
+    ],
+    "formality": 2,
+    "pattern": "stripe",
+    "materials": [
+     "cotton"
+    ]
+   },
+   "reason": "Striped polo with striped shorts: stripe on stripe buzzes."
+  },
+  {
+   "wear": "menswear",
+   "label": "bad",
+   "seed": {
+    "subcategory": "sneakers",
+    "colours": [
+     "white",
+     "red"
+    ],
+    "formality": 1,
+    "pattern": "logo",
+    "materials": [
+     "synthetic_blend"
+    ]
+   },
+   "candidate": {
+    "subcategory": "trousers",
+    "colours": [
+     "charcoal"
+    ],
+    "formality": 4,
+    "pattern": "solid",
+    "materials": [
+     "wool"
+    ]
+   },
+   "reason": "Chunky running trainers with suit trousers."
+  },
+  {
+   "wear": "womenswear",
+   "label": "good",
+   "seed": {
+    "subcategory": "dress",
+    "colours": [
+     "navy"
+    ],
+    "formality": 3,
+    "pattern": "solid",
+    "materials": [
+     "cotton"
+    ]
+   },
+   "candidate": {
+    "subcategory": "sneakers",
+    "colours": [
+     "white"
+    ],
+    "formality": 2,
+    "pattern": "solid",
+    "materials": [
+     "leather"
+    ]
+   },
+   "reason": "Navy midi dress with white sneakers: easy daytime."
+  },
+  {
+   "wear": "womenswear",
+   "label": "good",
+   "seed": {
+    "subcategory": "blazer",
+    "colours": [
+     "black"
+    ],
+    "formality": 4,
+    "pattern": "solid",
+    "materials": [
+     "wool"
+    ]
+   },
+   "candidate": {
+    "subcategory": "trousers",
+    "colours": [
+     "black"
+    ],
+    "formality": 4,
+    "pattern": "solid",
+    "materials": [
+     "wool"
+    ]
+   },
+   "reason": "Matching black blazer and trousers: a sharp suit."
+  },
+  {
+   "wear": "womenswear",
+   "label": "good",
+   "seed": {
+    "subcategory": "knit",
+    "colours": [
+     "camel"
+    ],
+    "formality": 3,
+    "pattern": "knit_texture",
+    "materials": [
+     "cashmere"
+    ]
+   },
+   "candidate": {
+    "subcategory": "trousers",
+    "colours": [
+     "black"
+    ],
+    "formality": 3,
+    "pattern": "solid",
+    "materials": [
+     "wool"
+    ]
+   },
+   "reason": "Camel cashmere with black trousers: warm and elegant."
+  },
+  {
+   "wear": "womenswear",
+   "label": "good",
+   "seed": {
+    "subcategory": "blouse",
+    "colours": [
+     "pink",
+     "white"
+    ],
+    "formality": 3,
+    "pattern": "floral",
+    "materials": [
+     "viscose"
+    ]
+   },
+   "candidate": {
+    "subcategory": "jeans",
+    "colours": [
+     "denim_blue"
+    ],
+    "formality": 2,
+    "pattern": "solid",
+    "materials": [
+     "denim"
+    ]
+   },
+   "reason": "Floral blouse with jeans: the print leads, denim keeps it relaxed."
+  },
+  {
+   "wear": "womenswear",
+   "label": "good",
+   "seed": {
+    "subcategory": "t_shirt",
+    "colours": [
+     "white"
+    ],
+    "formality": 2,
+    "pattern": "solid",
+    "materials": [
+     "cotton"
+    ]
+   },
+   "candidate": {
+    "subcategory": "skirt",
+    "colours": [
+     "black"
+    ],
+    "formality": 3,
+    "pattern": "solid",
+    "materials": [
+     "viscose"
+    ]
+   },
+   "reason": "White tee with a black midi skirt: simple and chic."
+  },
+  {
+   "wear": "womenswear",
+   "label": "good",
+   "seed": {
+    "subcategory": "coat",
+    "colours": [
+     "camel"
+    ],
+    "formality": 4,
+    "pattern": "solid",
+    "materials": [
+     "wool"
+    ],
+    "seasons": [
+     "autumn",
+     "winter"
+    ]
+   },
+   "candidate": {
+    "subcategory": "boots",
+    "colours": [
+     "brown"
+    ],
+    "formality": 3,
+    "pattern": "solid",
+    "materials": [
+     "leather"
+    ],
+    "seasons": [
+     "autumn",
+     "winter"
+    ]
+   },
+   "reason": "Camel coat with brown leather boots: tonal autumn."
+  },
+  {
+   "wear": "womenswear",
+   "label": "good",
+   "seed": {
+    "subcategory": "dress",
+    "colours": [
+     "black"
+    ],
+    "formality": 4,
+    "pattern": "solid",
+    "materials": [
+     "silk"
+    ]
+   },
+   "candidate": {
+    "subcategory": "heels",
+    "colours": [
+     "black"
+    ],
+    "formality": 4,
+    "pattern": "solid",
+    "materials": [
+     "leather"
+    ]
+   },
+   "reason": "Little black dress with black heels: the evening classic."
+  },
+  {
+   "wear": "womenswear",
+   "label": "good",
+   "seed": {
+    "subcategory": "cardigan",
+    "colours": [
+     "beige"
+    ],
+    "formality": 3,
+    "pattern": "knit_texture",
+    "materials": [
+     "cashmere"
+    ]
+   },
+   "candidate": {
+    "subcategory": "blouse",
+    "colours": [
+     "white"
+    ],
+    "formality": 3,
+    "pattern": "solid",
+    "materials": [
+     "silk"
+    ]
+   },
+   "reason": "Beige cardigan over a white silk blouse: soft and polished."
+  },
+  {
+   "wear": "womenswear",
+   "label": "good",
+   "seed": {
+    "subcategory": "jumpsuit",
+    "colours": [
+     "olive"
+    ],
+    "formality": 2,
+    "pattern": "solid",
+    "materials": [
+     "cotton"
+    ]
+   },
+   "candidate": {
+    "subcategory": "sneakers",
+    "colours": [
+     "white"
+    ],
+    "formality": 2,
+    "pattern": "solid",
+    "materials": [
+     "leather"
+    ]
+   },
+   "reason": "Olive utility jumpsuit and white sneakers."
+  },
+  {
+   "wear": "womenswear",
+   "label": "good",
+   "seed": {
+    "subcategory": "skirt",
+    "colours": [
+     "pink"
+    ],
+    "formality": 3,
+    "pattern": "solid",
+    "materials": [
+     "polyester"
+    ]
+   },
+   "candidate": {
+    "subcategory": "knit",
+    "colours": [
+     "grey"
+    ],
+    "formality": 3,
+    "pattern": "knit_texture",
+    "materials": [
+     "merino"
+    ]
+   },
+   "reason": "Pink pleated skirt with a grey knit: soft colour on a quiet neutral."
+  },
+  {
+   "wear": "womenswear",
+   "label": "good",
+   "seed": {
+    "subcategory": "shirt",
+    "colours": [
+     "light_blue"
+    ],
+    "formality": 4,
+    "pattern": "solid",
+    "materials": [
+     "cotton"
+    ]
+   },
+   "candidate": {
+    "subcategory": "trousers",
+    "colours": [
+     "navy"
+    ],
+    "formality": 4,
+    "pattern": "solid",
+    "materials": [
+     "wool"
+    ]
+   },
+   "reason": "Pale blue shirt with navy wide-leg trousers: crisp business look."
+  },
+  {
+   "wear": "womenswear",
+   "label": "good",
+   "seed": {
+    "subcategory": "t_shirt",
+    "colours": [
+     "navy",
+     "white"
+    ],
+    "formality": 2,
+    "pattern": "stripe",
+    "materials": [
+     "cotton"
+    ]
+   },
+   "candidate": {
+    "subcategory": "skirt",
+    "colours": [
+     "camel",
+     "black"
+    ],
+    "formality": 3,
+    "pattern": "animal",
+    "materials": [
+     "viscose"
+    ]
+   },
+   "reason": "Breton stripes with a leopard skirt: a classic print mix."
+  },
+  {
+   "wear": "womenswear",
+   "label": "ok",
+   "seed": {
+    "subcategory": "dress",
+    "colours": [
+     "red"
+    ],
+    "formality": 3,
+    "pattern": "solid",
+    "materials": [
+     "viscose"
+    ]
+   },
+   "candidate": {
+    "subcategory": "coat",
+    "colours": [
+     "pink"
+    ],
+    "formality": 3,
+    "pattern": "solid",
+    "materials": [
+     "wool"
+    ]
+   },
+   "reason": "Red with pink: a bold colour-clash trend, not for everyone."
+  },
+  {
+   "wear": "womenswear",
+   "label": "ok",
+   "seed": {
+    "subcategory": "blouse",
+    "colours": [
+     "orange"
+    ],
+    "formality": 3,
+    "pattern": "solid",
+    "materials": [
+     "viscose"
+    ]
+   },
+   "candidate": {
+    "subcategory": "skirt",
+    "colours": [
+     "pink"
+    ],
+    "formality": 3,
+    "pattern": "solid",
+    "materials": [
+     "polyester"
+    ]
+   },
+   "reason": "Orange and pink: punchy colour-blocking that works if you like colour."
+  },
+  {
+   "wear": "womenswear",
+   "label": "ok",
+   "seed": {
+    "subcategory": "dress",
+    "colours": [
+     "beige"
+    ],
+    "formality": 4,
+    "pattern": "solid",
+    "materials": [
+     "silk"
+    ]
+   },
+   "candidate": {
+    "subcategory": "sneakers",
+    "colours": [
+     "white"
+    ],
+    "formality": 2,
+    "pattern": "solid",
+    "materials": [
+     "leather"
+    ]
+   },
+   "reason": "Silk slip dress with sneakers: a deliberate dressed-down look, not for everyone."
+  },
+  {
+   "wear": "womenswear",
+   "label": "ok",
+   "seed": {
+    "subcategory": "knit",
+    "colours": [
+     "navy"
+    ],
+    "formality": 3,
+    "pattern": "knit_texture",
+    "materials": [
+     "wool"
+    ]
+   },
+   "candidate": {
+    "subcategory": "skirt",
+    "colours": [
+     "black"
+    ],
+    "formality": 3,
+    "pattern": "solid",
+    "materials": [
+     "wool"
+    ]
+   },
+   "reason": "Navy with black: fine, a little flat."
+  },
+  {
+   "wear": "womenswear",
+   "label": "ok",
+   "seed": {
+    "subcategory": "heels",
+    "colours": [
+     "red"
+    ],
+    "formality": 4,
+    "pattern": "solid",
+    "materials": [
+     "leather"
+    ]
+   },
+   "candidate": {
+    "subcategory": "jeans",
+    "colours": [
+     "denim_blue"
+    ],
+    "formality": 2,
+    "pattern": "solid",
+    "materials": [
+     "denim"
+    ]
+   },
+   "reason": "Red heels with jeans: high-low date night, depends on the rest."
+  },
+  {
+   "wear": "womenswear",
+   "label": "ok",
+   "seed": {
+    "subcategory": "blazer",
+    "colours": [
+     "black"
+    ],
+    "formality": 4,
+    "pattern": "solid",
+    "materials": [
+     "wool"
+    ]
+   },
+   "candidate": {
+    "subcategory": "t_shirt",
+    "colours": [
+     "white",
+     "black"
+    ],
+    "formality": 2,
+    "pattern": "graphic",
+    "materials": [
+     "cotton"
+    ]
+   },
+   "reason": "Graphic tee under a blazer: street-smart but divisive."
+  },
+  {
+   "wear": "womenswear",
+   "label": "ok",
+   "seed": {
+    "subcategory": "dress",
+    "colours": [
+     "pink",
+     "green"
+    ],
+    "formality": 2,
+    "pattern": "floral",
+    "materials": [
+     "viscose"
+    ],
+    "seasons": [
+     "summer"
+    ]
+   },
+   "candidate": {
+    "subcategory": "boots",
+    "colours": [
+     "black"
+    ],
+    "formality": 3,
+    "pattern": "solid",
+    "materials": [
+     "leather"
+    ],
+    "seasons": [
+     "autumn",
+     "winter"
+    ]
+   },
+   "reason": "Summer floral dress with ankle boots: a common transitional look, though the seasons pull apart."
+  },
+  {
+   "wear": "womenswear",
+   "label": "ok",
+   "seed": {
+    "subcategory": "boots",
+    "colours": [
+     "brown"
+    ],
+    "formality": 3,
+    "pattern": "solid",
+    "materials": [
+     "leather"
+    ]
+   },
+   "candidate": {
+    "subcategory": "dress",
+    "colours": [
+     "black"
+    ],
+    "formality": 3,
+    "pattern": "solid",
+    "materials": [
+     "viscose"
+    ]
+   },
+   "reason": "Brown boots with a black dress: fine, though black boots look more pulled together."
+  },
+  {
+   "wear": "womenswear",
+   "label": "bad",
+   "seed": {
+    "subcategory": "blouse",
+    "colours": [
+     "navy",
+     "white"
+    ],
+    "formality": 3,
+    "pattern": "polka_dot",
+    "materials": [
+     "viscose"
+    ]
+   },
+   "candidate": {
+    "subcategory": "skirt",
+    "colours": [
+     "red",
+     "green"
+    ],
+    "formality": 3,
+    "pattern": "floral",
+    "materials": [
+     "viscose"
+    ]
+   },
+   "reason": "Polka dots with florals at similar scale: the prints fight."
+  },
+  {
+   "wear": "womenswear",
+   "label": "bad",
+   "seed": {
+    "subcategory": "dress",
+    "colours": [
+     "black"
+    ],
+    "formality": 5,
+    "pattern": "solid",
+    "materials": [
+     "silk"
+    ]
+   },
+   "candidate": {
+    "subcategory": "sneakers",
+    "colours": [
+     "white"
+    ],
+    "formality": 2,
+    "pattern": "solid",
+    "materials": [
+     "canvas"
+    ]
+   },
+   "reason": "Black-tie gown with canvas sneakers."
+  },
+  {
+   "wear": "womenswear",
+   "label": "bad",
+   "seed": {
+    "subcategory": "leggings",
+    "colours": [
+     "black"
+    ],
+    "formality": 1,
+    "pattern": "solid",
+    "materials": [
+     "jersey"
+    ]
+   },
+   "candidate": {
+    "subcategory": "blazer",
+    "colours": [
+     "grey"
+    ],
+    "formality": 4,
+    "pattern": "solid",
+    "materials": [
+     "wool"
+    ]
+   },
+   "reason": "Gym leggings under a business blazer."
+  },
+  {
+   "wear": "womenswear",
+   "label": "bad",
+   "seed": {
+    "subcategory": "blouse",
+    "colours": [
+     "red"
+    ],
+    "formality": 3,
+    "pattern": "solid",
+    "materials": [
+     "viscose"
+    ]
+   },
+   "candidate": {
+    "subcategory": "skirt",
+    "colours": [
+     "lavender"
+    ],
+    "formality": 3,
+    "pattern": "solid",
+    "materials": [
+     "polyester"
+    ]
+   },
+   "reason": "Bright red against lavender: the hues clash.",
+   "known_miss": true
+  },
+  {
+   "wear": "womenswear",
+   "label": "bad",
+   "seed": {
+    "subcategory": "blouse",
+    "colours": [
+     "white"
+    ],
+    "formality": 4,
+    "pattern": "solid",
+    "materials": [
+     "silk"
+    ]
+   },
+   "candidate": {
+    "subcategory": "joggers",
+    "colours": [
+     "grey"
+    ],
+    "formality": 1,
+    "pattern": "solid",
+    "materials": [
+     "jersey"
+    ]
+   },
+   "reason": "Silk office blouse with grey joggers."
+  },
+  {
+   "wear": "womenswear",
+   "label": "bad",
+   "seed": {
+    "subcategory": "knit",
+    "colours": [
+     "off_white"
+    ],
+    "formality": 2,
+    "pattern": "knit_texture",
+    "materials": [
+     "wool"
+    ],
+    "seasons": [
+     "autumn",
+     "winter"
+    ]
+   },
+   "candidate": {
+    "subcategory": "shorts",
+    "colours": [
+     "beige"
+    ],
+    "formality": 2,
+    "pattern": "solid",
+    "materials": [
+     "linen"
+    ],
+    "seasons": [
+     "summer"
+    ]
+   },
+   "reason": "Chunky wool jumper with linen shorts: wrong weights together."
+  },
+  {
+   "wear": "womenswear",
+   "label": "bad",
+   "seed": {
+    "subcategory": "skirt",
+    "colours": [
+     "camel",
+     "black"
+    ],
+    "formality": 3,
+    "pattern": "animal",
+    "materials": [
+     "viscose"
+    ]
+   },
+   "candidate": {
+    "subcategory": "blouse",
+    "colours": [
+     "red",
+     "gold"
+    ],
+    "formality": 3,
+    "pattern": "paisley",
+    "materials": [
+     "silk"
+    ]
+   },
+   "reason": "Leopard skirt with a paisley blouse: two loud prints."
+  },
+  {
+   "wear": "womenswear",
+   "label": "bad",
+   "seed": {
+    "subcategory": "blazer",
+    "colours": [
+     "black",
+     "white"
+    ],
+    "formality": 4,
+    "pattern": "houndstooth",
+    "materials": [
+     "wool"
+    ]
+   },
+   "candidate": {
+    "subcategory": "trousers",
+    "colours": [
+     "grey",
+     "burgundy"
+    ],
+    "formality": 4,
+    "pattern": "check",
+    "materials": [
+     "wool"
+    ]
+   },
+   "reason": "Houndstooth blazer with check trousers at similar scale: too busy."
+  },
+  {
+   "wear": "womenswear",
+   "label": "bad",
+   "seed": {
+    "subcategory": "dress",
+    "colours": [
+     "black"
+    ],
+    "formality": 4,
+    "pattern": "solid",
+    "materials": [
+     "silk"
+    ]
+   },
+   "candidate": {
+    "subcategory": "sandals",
+    "colours": [
+     "black"
+    ],
+    "formality": 1,
+    "pattern": "solid",
+    "materials": [
+     "synthetic_blend"
+    ]
+   },
+   "reason": "Cocktail dress with rubber flip-flops."
+  },
+  {
+   "wear": "womenswear",
+   "label": "bad",
+   "seed": {
+    "subcategory": "shirt",
+    "colours": [
+     "blue",
+     "white"
+    ],
+    "formality": 3,
+    "pattern": "stripe",
+    "materials": [
+     "cotton"
+    ]
+   },
+   "candidate": {
+    "subcategory": "trousers",
+    "colours": [
+     "navy",
+     "white"
+    ],
+    "formality": 3,
+    "pattern": "stripe",
+    "materials": [
+     "cotton"
+    ]
+   },
+   "reason": "Striped shirt with striped trousers in similar widths: dizzying."
+  },
+  {
+   "wear": "womenswear",
+   "label": "bad",
+   "seed": {
+    "subcategory": "blouse",
+    "colours": [
+     "pink"
+    ],
+    "formality": 4,
+    "pattern": "solid",
+    "materials": [
+     "silk"
+    ]
+   },
+   "candidate": {
+    "subcategory": "shorts",
+    "colours": [
+     "orange"
+    ],
+    "formality": 2,
+    "pattern": "solid",
+    "materials": [
+     "cotton"
+    ]
+   },
+   "reason": "Silk office blouse with orange shorts: clashing colours and dress codes."
+  },
+  {
+   "wear": "unisex",
+   "label": "good",
+   "seed": {
+    "subcategory": "coat",
+    "colours": [
+     "navy"
+    ],
+    "formality": 4,
+    "pattern": "solid",
+    "materials": [
+     "wool"
+    ],
+    "seasons": [
+     "autumn",
+     "winter"
+    ]
+   },
+   "candidate": {
+    "subcategory": "scarf",
+    "colours": [
+     "grey"
+    ],
+    "formality": 3,
+    "pattern": "solid",
+    "materials": [
+     "wool"
+    ],
+    "seasons": [
+     "autumn",
+     "winter"
+    ]
+   },
+   "reason": "Navy coat with a grey wool scarf: understated winter."
+  },
+  {
+   "wear": "unisex",
+   "label": "good",
+   "seed": {
+    "subcategory": "belt",
+    "colours": [
+     "brown"
+    ],
+    "formality": 3,
+    "pattern": "solid",
+    "materials": [
+     "leather"
+    ]
+   },
+   "candidate": {
+    "subcategory": "chinos",
+    "colours": [
+     "navy"
+    ],
+    "formality": 3,
+    "pattern": "solid",
+    "materials": [
+     "cotton"
+    ]
+   },
+   "reason": "Brown leather belt on navy chinos."
+  },
+  {
+   "wear": "unisex",
+   "label": "ok",
+   "seed": {
+    "subcategory": "jeans",
+    "colours": [
+     "denim_blue"
+    ],
+    "formality": 2,
+    "pattern": "solid",
+    "materials": [
+     "denim"
+    ]
+   },
+   "candidate": {
+    "subcategory": "jacket",
+    "colours": [
+     "denim_blue"
+    ],
+    "formality": 2,
+    "pattern": "solid",
+    "materials": [
+     "denim"
+    ]
+   },
+   "reason": "Double denim in the same wash: works, but contrasting washes look more deliberate."
+  },
+  {
+   "wear": "unisex",
+   "label": "bad",
+   "seed": {
+    "subcategory": "cap",
+    "colours": [
+     "black",
+     "white"
+    ],
+    "formality": 1,
+    "pattern": "logo",
+    "materials": [
+     "cotton"
+    ]
+   },
+   "candidate": {
+    "subcategory": "coat",
+    "colours": [
+     "camel"
+    ],
+    "formality": 4,
+    "pattern": "solid",
+    "materials": [
+     "wool"
+    ]
+   },
+   "reason": "Logo baseball cap with a tailored camel overcoat."
   }
  ]
 }

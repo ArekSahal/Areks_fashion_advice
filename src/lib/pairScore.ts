@@ -293,7 +293,7 @@ export type RankOptions = PairOptions & {
   minScore?: number;
 };
 
-/** Tuned on eval/pairs.json: every "bad" pair scores below it, every "good" and "ok" pair above. */
+/** Tuned on eval/pairs.json: every "bad" pair scores below it, every "good" and "ok" pair above (except flagged known misses). */
 export const DEFAULT_MIN_SCORE = 0.75;
 
 /** Rank the user's other items for "What goes with this?". Best first; ties keep the input order. */
