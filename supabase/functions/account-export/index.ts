@@ -2,6 +2,7 @@
 // Tables are read with the user's own token (RLS applies); photos are listed with 7-day signed links.
 // When a new user-owned table or bucket is added, add it to USER_TABLES / the bucket loop (Platform review checks this).
 import { createClient } from 'npm:@supabase/supabase-js@2';
+import { fetchAllRows, listUserFiles } from '../_shared/account-data.ts';
 
 const CORS = {
   'Access-Control-Allow-Origin': '*',
@@ -9,36 +10,20 @@ const CORS = {
   'Access-Control-Allow-Methods': 'POST, OPTIONS',
 };
 
-// table → column that holds the owner's user id
-const USER_TABLES: Record<string, string> = {
-  profiles: 'id',
-  clothing_items: 'owner_id',
-  wardrobe_photos: 'owner_id',
-  outfits: 'owner_id',
-  outfit_items: 'owner_id',
-  api_usage: 'user_id',
+// table → column that holds the owner's user id, and the primary key (a stable order for paging)
+const USER_TABLES: Record<string, { owner: string; key: string[] }> = {
+  profiles: { owner: 'id', key: ['id'] },
+  clothing_items: { owner: 'owner_id', key: ['id'] },
+  wardrobe_photos: { owner: 'owner_id', key: ['id'] },
+  outfits: { owner: 'owner_id', key: ['id'] },
+  outfit_items: { owner: 'owner_id', key: ['outfit_id', 'item_id'] },
+  api_usage: { owner: 'user_id', key: ['id'] },
 };
 
 const SIGNED_URL_SECONDS = 7 * 24 * 60 * 60;
 
 function json(body: unknown, status = 200) {
   return new Response(JSON.stringify(body), { status, headers: { ...CORS, 'Content-Type': 'application/json' } });
-}
-
-// Lists every file under prefix (recursively, all pages). Throws on errors so nothing is silently skipped.
-async function listAll(admin: ReturnType<typeof createClient>, bucket: string, prefix: string): Promise<string[]> {
-  const out: string[] = [];
-  const PAGE = 1000;
-  for (let offset = 0; ; offset += PAGE) {
-    const { data, error } = await admin.storage.from(bucket).list(prefix, { limit: PAGE, offset });
-    if (error) throw error;
-    for (const entry of data ?? []) {
-      const path = `${prefix}/${entry.name}`;
-      if (entry.id === null) out.push(...(await listAll(admin, bucket, path))); // folder
-      else out.push(path);
-    }
-    if (!data || data.length < PAGE) return out;
-  }
 }
 
 Deno.serve(async (req) => {
@@ -57,20 +42,21 @@ Deno.serve(async (req) => {
 
   try {
     const tables: Record<string, unknown[]> = {};
-    for (const [table, ownerColumn] of Object.entries(USER_TABLES)) {
-      const { data, error } = await userClient.from(table).select('*').eq(ownerColumn, user.id);
-      if (error) throw error;
-      tables[table] = data ?? [];
+    for (const [table, { owner, key }] of Object.entries(USER_TABLES)) {
+      tables[table] = await fetchAllRows((from, to) => {
+        let query = userClient.from(table).select('*').eq(owner, user.id);
+        for (const column of key) query = query.order(column);
+        return query.range(from, to);
+      });
     }
 
     // Storage: every bucket uses {user_id}/… paths (docs/architecture.md).
     const admin = createClient(url, serviceKey);
     const files: { bucket: string; path: string; url: string | null }[] = [];
-    const { data: buckets } = await admin.storage.listBuckets();
-    for (const bucket of buckets ?? []) {
-      for (const path of await listAll(admin, bucket.name, user.id)) {
-        const { data } = await admin.storage.from(bucket.name).createSignedUrl(path, SIGNED_URL_SECONDS);
-        files.push({ bucket: bucket.name, path, url: data?.signedUrl ?? null });
+    for (const { bucket, paths } of await listUserFiles(admin.storage, user.id)) {
+      for (const path of paths) {
+        const { data } = await admin.storage.from(bucket).createSignedUrl(path, SIGNED_URL_SECONDS);
+        files.push({ bucket, path, url: data?.signedUrl ?? null });
       }
     }
 

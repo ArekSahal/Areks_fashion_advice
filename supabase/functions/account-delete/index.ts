@@ -3,6 +3,7 @@
 // api_usage rows stay for cost totals; their user_id is set to null by the foreign key (on delete set null).
 // Rules for shared data (messages, listings) are in docs/architecture.md and get added here when those tables exist.
 import { createClient } from 'npm:@supabase/supabase-js@2';
+import { listUserFiles } from '../_shared/account-data.ts';
 
 const CORS = {
   'Access-Control-Allow-Origin': '*',
@@ -12,22 +13,6 @@ const CORS = {
 
 function json(body: unknown, status = 200) {
   return new Response(JSON.stringify(body), { status, headers: { ...CORS, 'Content-Type': 'application/json' } });
-}
-
-// Lists every file under prefix (recursively, all pages). Throws on errors so nothing is silently skipped.
-async function listAll(admin: ReturnType<typeof createClient>, bucket: string, prefix: string): Promise<string[]> {
-  const out: string[] = [];
-  const PAGE = 1000;
-  for (let offset = 0; ; offset += PAGE) {
-    const { data, error } = await admin.storage.from(bucket).list(prefix, { limit: PAGE, offset });
-    if (error) throw error;
-    for (const entry of data ?? []) {
-      const path = `${prefix}/${entry.name}`;
-      if (entry.id === null) out.push(...(await listAll(admin, bucket, path))); // folder
-      else out.push(path);
-    }
-    if (!data || data.length < PAGE) return out;
-  }
 }
 
 Deno.serve(async (req) => {
@@ -50,13 +35,11 @@ Deno.serve(async (req) => {
 
   const admin = createClient(url, serviceKey);
   try {
-    // 1. Photos and other files.
+    // 1. Photos and other files. Listing throws if it is incomplete, so the account is never deleted with photos left.
     let filesRemoved = 0;
-    const { data: buckets } = await admin.storage.listBuckets();
-    for (const bucket of buckets ?? []) {
-      const paths = await listAll(admin, bucket.name, userId);
+    for (const { bucket, paths } of await listUserFiles(admin.storage, userId)) {
       for (let i = 0; i < paths.length; i += 100) {
-        const { error } = await admin.storage.from(bucket.name).remove(paths.slice(i, i + 100));
+        const { error } = await admin.storage.from(bucket).remove(paths.slice(i, i + 100));
         if (error) throw error;
       }
       filesRemoved += paths.length;
