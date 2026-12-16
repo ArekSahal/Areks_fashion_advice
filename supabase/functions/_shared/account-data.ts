@@ -1,5 +1,6 @@
-// Listing helpers for account-export and account-delete. Every function here either returns the complete list or
-// throws: a silently short list would leave photos behind after a delete, or drop data from an export.
+// Listing helpers for account-export and account-delete. Every function here reads all pages and throws on any error:
+// a silently short list would leave photos behind after a delete, or drop data from an export.
+// Paging is by offset, not a snapshot: rows or files changed on another device mid-read can be missed or repeated.
 // No npm/Deno imports, so Vitest can run it (src/lib/accountData.test.ts).
 
 export const PAGE_SIZE = 1000;

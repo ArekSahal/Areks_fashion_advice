@@ -52,11 +52,12 @@ Deno.serve(async (req) => {
 
     // Storage: every bucket uses {user_id}/… paths (docs/architecture.md).
     const admin = createClient(url, serviceKey);
-    const files: { bucket: string; path: string; url: string | null }[] = [];
+    const files: { bucket: string; path: string; url: string }[] = [];
     for (const { bucket, paths } of await listUserFiles(admin.storage, user.id)) {
       for (const path of paths) {
-        const { data } = await admin.storage.from(bucket).createSignedUrl(path, SIGNED_URL_SECONDS);
-        files.push({ bucket, path, url: data?.signedUrl ?? null });
+        const { data, error } = await admin.storage.from(bucket).createSignedUrl(path, SIGNED_URL_SECONDS);
+        if (error) throw error;
+        files.push({ bucket, path, url: data.signedUrl });
       }
     }
 
