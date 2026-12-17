@@ -12,6 +12,7 @@ import {
   extractResponseText,
   parseUsage,
 } from '../../../src/lib/vertex.ts';
+import { usageLast24h } from '../_shared/usage.ts';
 import { VertexError, callModel, loadVertexConfig, logAiUsage } from '../_shared/vertex.ts';
 
 const CORS = {
@@ -81,11 +82,10 @@ Deno.serve(async (req) => {
 
   const admin = createClient(url, serviceKey);
 
-  const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
-  const { count } = await admin
-    .from('api_usage').select('id', { count: 'exact', head: true })
-    .eq('user_id', userId).eq('provider', 'vertex').eq('feature', 'tag_item').gte('created_at', since);
-  if ((count ?? 0) >= DAILY_LIMIT) return json({ error: 'daily_limit_reached' }, 429);
+  const used = await usageLast24h(admin, userId, 'tag_item');
+  // Fail closed: if usage can't be counted, the call can't be capped.
+  if (used === null) return json({ error: 'tagging_failed' }, 500);
+  if (used >= DAILY_LIMIT) return json({ error: 'daily_limit_reached' }, 429);
 
   let cfg;
   try {
