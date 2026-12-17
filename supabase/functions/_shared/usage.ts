@@ -30,11 +30,12 @@ export async function usageLast24h(admin: Admin, userId: string, feature: string
     .eq('user_id', userId)
     .eq('feature', feature)
     .gte('created_at', since);
-  if (error) {
-    console.warn('usage: count failed', feature, error.message);
+  // A missing count without an error also means "unknown", never 0.
+  if (error || typeof count !== 'number') {
+    console.warn('usage: count failed', feature, error?.message ?? 'no count returned');
     return null;
   }
-  return count ?? 0;
+  return count;
 }
 
 /** Logs one call. Returns false (with a warning) if the row couldn't be written. */

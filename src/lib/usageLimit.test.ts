@@ -33,13 +33,22 @@ describe('usageLast24h', () => {
     const { admin } = fakeAdmin({ count: null, error: { message: 'timeout' } });
     expect(await usageLast24h(admin, 'user-1', 'tag_item')).toBeNull();
   });
+
+  it('returns null when there is no count and no error', async () => {
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const { admin } = fakeAdmin({ count: null, error: null });
+    expect(await usageLast24h(admin, 'user-1', 'tag_item')).toBeNull();
+  });
 });
 
 describe('tag-item', () => {
-  it('stops before the AI call when usage cannot be counted', () => {
+  it('checks both the failed count and the limit before the AI call', () => {
     const source = readFileSync(join(process.cwd(), 'supabase/functions/tag-item/index.ts'), 'utf8');
-    const guard = source.indexOf('if (used === null) return');
-    expect(guard).toBeGreaterThan(-1);
-    expect(guard).toBeLessThan(source.indexOf('await callModel('));
+    const call = source.indexOf('await callModel(');
+    for (const check of ['if (used === null) return', 'if (used >= DAILY_LIMIT) return']) {
+      const at = source.indexOf(check);
+      expect(at).toBeGreaterThan(-1);
+      expect(at).toBeLessThan(call);
+    }
   });
 });
