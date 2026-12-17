@@ -2,9 +2,10 @@
 // (migration 20261113073121_ai_usage_to_api_usage: user_id, feature, provider, model, units, unit, input_tokens,
 // output_tokens, cost_estimate_usd, ok, created_at). Callers must treat a failed log as "don't call the provider",
 // so no paid call ever goes unlogged or uncapped (e.g. before that table exists).
-import type { createClient } from 'npm:@supabase/supabase-js@2';
 
-type Admin = ReturnType<typeof createClient>;
+// Structural type (as in vertex.ts), so this file has no npm: import and can be unit tested with vitest.
+// deno-lint-ignore no-explicit-any
+type Admin = { from: (table: string) => any };
 
 export type UsageRow = {
   /** Optional, so a caller that logs before the call can mark the same row failed afterwards. */
