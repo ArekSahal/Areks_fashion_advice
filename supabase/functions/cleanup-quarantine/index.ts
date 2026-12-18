@@ -10,7 +10,7 @@
 //
 // Files are deleted through the Storage API (remove()), so the stored objects go too, not only the rows.
 // Response/log: { removed, scanned, kept }.
-import { createClient } from 'npm:@supabase/supabase-js@2';
+import { type SupabaseClient, createClient } from 'npm:@supabase/supabase-js@2';
 import {
   MAX_AGE_MS,
   type QuarantineFile,
@@ -24,7 +24,10 @@ import {
 const QUARANTINE = 'uploads-quarantine';
 const PAGE = 1000;
 
-type Admin = ReturnType<typeof createClient>;
+// The service-role client without generated DB types (rows are untyped). ReturnType<typeof createClient> resolves
+// the schema to `never`, so every query and every call that passes the client fails `deno check`.
+// deno-lint-ignore no-explicit-any
+type Admin = SupabaseClient<any, 'public', 'public', any, any>;
 
 function json(body: unknown, status = 200) {
   return new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
