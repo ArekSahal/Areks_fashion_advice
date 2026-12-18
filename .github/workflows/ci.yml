@@ -63,9 +63,9 @@ jobs:
       - uses: actions/checkout@v5
       - uses: denoland/setup-deno@v2
         with:
-          deno-version: v2.x
+          deno-version: 2.9.9 # pinned so a new Deno release cannot turn CI red; bump on purpose
       - name: deno check
         # The repo's package.json is for the Expo app; ignore it so npm: imports resolve like on Supabase.
         env:
           DENO_NO_PACKAGE_JSON: '1'
-        run: deno check --no-config --node-modules-dir=none supabase/functions/*/index.ts
+        run: deno check --no-config --node-modules-dir=none supabase/functions/*/index.ts supabase/functions/_shared/*.ts
