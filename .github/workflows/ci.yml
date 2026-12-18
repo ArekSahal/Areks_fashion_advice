@@ -1,4 +1,4 @@
-# Lint, typecheck, unit tests, migration check and a web build on every PR and push to main.
+# Lint, typecheck (app + Edge Functions), unit tests, migration check and a web build on every PR and push to main.
 name: CI
 
 on:
@@ -54,3 +54,18 @@ jobs:
         run: |
           npm run build:web
           test -f dist/mediapipe/wasm/vision_wasm_internal.wasm || { echo "::error::self-hosted face detector missing from dist"; exit 1; }
+
+  # Type-checks the Edge Functions (Deno), which tsc above doesn't cover: every entry file plus
+  # supabase/functions/_shared and the src/lib files they import.
+  functions:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - name: deno check
+        # The repo's package.json is for the Expo app; ignore it so npm: imports resolve like on Supabase.
+        env:
+          DENO_NO_PACKAGE_JSON: '1'
+        run: deno check --no-config --node-modules-dir=none supabase/functions/*/index.ts

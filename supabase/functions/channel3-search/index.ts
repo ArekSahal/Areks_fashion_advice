@@ -15,7 +15,7 @@
 //   region 'EU' fetches it in the EU locale (for EU cards).
 //
 // The CHANNEL3_API_KEY secret never leaves this function. Buy links are returned, never stored.
-import { createClient } from 'npm:@supabase/supabase-js@2';
+import { type SupabaseClient, createClient } from 'npm:@supabase/supabase-js@2';
 import {
   PRODUCT_ID,
   SEARCH_CACHE_HOURS,
@@ -53,7 +53,10 @@ const COST_PER_CREDIT_USD = 0.007;
 /** Search timeouts: the Swedish search may take its time; the EU fallback is extra wait on top, so it's cut short. */
 const SEARCH_TIMEOUT_MS = { SE: 15_000, EU: 7_000 } as const;
 
-type Admin = ReturnType<typeof createClient>;
+// The service-role client without generated DB types (rows are untyped). ReturnType<typeof createClient> resolves
+// the schema to `never`, so every query and every call that passes the client fails `deno check`.
+// deno-lint-ignore no-explicit-any
+type Admin = SupabaseClient<any, 'public', 'public', any, any>;
 
 function json(body: unknown, status = 200) {
   return new Response(JSON.stringify(body), { status, headers: { ...CORS, 'Content-Type': 'application/json' } });

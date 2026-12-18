@@ -15,7 +15,7 @@
 // - source: { photo_id, garment_index } on an item upload (a crop of one detected garment) links the new item to its
 //   photo. The box and suggested tags come from wardrobe_photos.detections, stored by detect-garments, never from the
 //   request (src/lib/garmentSource.ts).
-import { createClient } from 'npm:@supabase/supabase-js@2';
+import { type SupabaseClient, createClient } from 'npm:@supabase/supabase-js@2';
 import { itemColumnsFromDetection, parseGarmentSource } from '../../../src/lib/garmentSource.ts';
 import { faceCheckLabel, facesBlurredAt } from '../_shared/face-check.ts';
 import { IMAGE_LIMITS, ImageFormatError, sanitizeImage, type ImageFormat } from '../_shared/sanitize-image.ts';
@@ -54,7 +54,10 @@ function quarantinePaths(userId: string, uploadId: string, format: ImageFormat) 
   return { clean: `${userId}/${uploadId}.${EXT[format]}`, thumb: `${userId}/${uploadId}.thumb.${EXT[format]}` };
 }
 
-type Admin = ReturnType<typeof createClient>;
+// The service-role client without generated DB types (rows are untyped). ReturnType<typeof createClient> resolves
+// the schema to `never`, so every query and every call that passes the client fails `deno check`.
+// deno-lint-ignore no-explicit-any
+type Admin = SupabaseClient<any, 'public', 'public', any, any>;
 type Photo = { bytes: Uint8Array; format: ImageFormat };
 
 async function download(admin: Admin, path: string, limit: { maxBytes: number; maxSide: number }): Promise<Photo> {
@@ -106,7 +109,7 @@ async function removeBackground(admin: Admin, userId: string, photo: Photo): Pro
     if (!logged) return photo;
 
     const form = new FormData();
-    form.append('image_file', new Blob([photo.bytes], { type: MIME[photo.format] }), `photo.${EXT[photo.format]}`);
+    form.append('image_file', new Blob([photo.bytes as Uint8Array<ArrayBuffer>], { type: MIME[photo.format] }), `photo.${EXT[photo.format]}`);
     form.append('format', 'webp');
     const res = await fetch('https://sdk.photoroom.com/v1/segment', {
       method: 'POST',
